@@ -11,8 +11,8 @@ const LINKS: Record<string, string> = {
   patreon: "https://www.patreon.com/misterjj_obr",
 };
 
-/** La page est en anglais, ou en français sous /fr/. */
-const lang = document.documentElement.lang === "fr" ? "fr" : "en";
+/** La page est en anglais, en français sous /fr/, en chinois simplifié sous /zh/. */
+const lang = document.documentElement.lang.startsWith("zh") ? "zh" : document.documentElement.lang === "fr" ? "fr" : "en";
 const TEXT = {
   en: {
     soon: "Coming soon", copy: "Click to copy", copied: "Copied ✓", copyFailed: "Copy failed: select the address",
@@ -25,6 +25,12 @@ const TEXT = {
     decrypt: "La lire avec la clé du MJ", encrypt: "La sceller à nouveau",
     locked: "Sans la clé : rien à lire.", opened: "Déchiffrée dans cette page, avec sa clé.",
     noCrypto: "Ton navigateur ne peut pas chiffrer sur cette page (il faut HTTPS).",
+  },
+  zh: {
+    soon: "即将推出", copy: "点击复制", copied: "已复制 ✓", copyFailed: "复制失败：请手动选择地址",
+    decrypt: "用 GM 的密钥读取", encrypt: "重新封存",
+    locked: "没有密钥：什么也读不到。", opened: "已在本页面中用它的密钥解密。",
+    noCrypto: "你的浏览器无法在此页面上加密（需要 HTTPS）。",
   },
 }[lang];
 

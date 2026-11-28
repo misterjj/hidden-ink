@@ -6,7 +6,7 @@ export const abilityLabels = () => t("sheet.abilities").split(",");
 
 /** Titres reconnus sans « # », pour pouvoir coller le texte d'une fiche tel quel. */
 const SECTION_TITLES =
-  /^(traits|capacités|actions?( légendaires?| bonus| d'antre)?|réactions?|reactions?|bonus actions?|legendary actions?|lair actions?)\s*:?$/i;
+  /^(traits|capacités|actions?( légendaires?| bonus| d'antre)?|réactions?|reactions?|bonus actions?|legendary actions?|lair actions?|特性|动作|附赠动作|反应|传奇动作|巢穴动作)\s*[:：]?$/i;
 
 export const escapeHtml = (value: string) =>
   value
@@ -24,9 +24,11 @@ function modifier(score: string): string {
 
 function entryHtml(line: string): string {
   // « Coup. Attaque au corps à corps… » : le nom de la capacité passe en gras.
-  const match = line.match(/^([^.:]{1,60}?)\s*([.:])\s+(.+)$/);
-  if (match && /^\p{Lu}/u.test(match[1])) {
-    return `<p><strong><em>${escapeHtml(match[1])}</em></strong>. ${escapeHtml(match[3])}</p>`;
+  // En chinois, « 啃咬。命中…» ou « 啃咬：命中…» : ponctuation pleine chasse, sans espace ni majuscule.
+  const match = line.match(/^([^.:。：]{1,60}?)\s*(?:[.:]\s+|([。：])\s*)(.+)$/u);
+  if (match && /^[\p{Lu}\p{Script=Han}]/u.test(match[1])) {
+    const after = match[2] ? "。" : ". ";
+    return `<p><strong><em>${escapeHtml(match[1])}</em></strong>${after}${escapeHtml(match[3])}</p>`;
   }
   return `<p>${escapeHtml(line)}</p>`;
 }
@@ -137,7 +139,8 @@ function parseProps(text: string): Statblock["props"] {
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim();
     if (!line) continue;
-    const separator = line.indexOf(":");
+    // « : » ou, en chinois, « ： » pleine chasse.
+    const separator = line.search(/[:：]/);
     // Rubrique préremplie laissée vide : rien à afficher.
     if (separator > 0 && !line.slice(separator + 1).trim()) continue;
     props.push(

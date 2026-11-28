@@ -77,6 +77,7 @@ export function settingsHtml(state: SettingsState) {
             ${language("auto", t("settings.languageAuto"))}
             ${language("fr", "Français", "fr")}
             ${language("en", "English", "en")}
+            ${language("zh", "简体中文", "zh-CN")}
           </div>
           <p class="hint">${t("settings.languageHelp")}</p>
         </section>
@@ -111,7 +112,7 @@ export function settingsHtml(state: SettingsState) {
           <h2>${t("settings.about")}</h2>
           <p class="hint">${t("settings.support")}</p>
           <p><a class="patreon" href="${PATREON_URL}" target="_blank" rel="noopener">${t("settings.patreon")}</a></p>
-          <p class="hint"><a href="${currentLanguage() === "fr" ? `${GUIDE_URL}fr/` : GUIDE_URL}" target="_blank" rel="noopener">${t("settings.guide")}</a></p>
+          <p class="hint"><a href="${currentLanguage() === "en" ? GUIDE_URL : `${GUIDE_URL}${currentLanguage()}/`}" target="_blank" rel="noopener">${t("settings.guide")}</a></p>
         </section>
       </div>
     </div>`;

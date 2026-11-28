@@ -70,6 +70,8 @@ body {
   color: var(--text);
   background: var(--bg);
 }
+/* Chinois : les polices du système pour le chinois simplifié, si system-ui n'en a pas. */
+:lang(zh) body { font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
 [hidden] { display: none !important; }
 svg { flex: none; display: block; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }

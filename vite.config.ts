@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         guide: resolve("index.html"),
         guideFr: resolve("fr/index.html"),
+        guideZh: resolve("zh/index.html"),
         background: resolve("background.html"),
         editor: resolve("editor.html"),
         statblock: resolve("statblock.html"),

@@ -113,16 +113,16 @@ function pf2eHtml(statblock: Statblock): string {
 
 // --- Daggerheart : nom en capitales, bandeau Difficulté / Seuils / PV / Stress, puis les capacités.
 
-const DH_BAND = /^(difficult|thresholds|seuils|hp|pv|stress)/i;
+const DH_BAND = /^(difficult|thresholds|seuils|hp|pv|stress|难度|阈值|生命点|压力)/i;
 
 function daggerheartHtml(statblock: Statblock): string {
   const plainLabel = (prop: Statblock["props"][number]) => prop.label.replace(/<[^>]+>/g, "").trim();
   const description = statblock.props.filter((prop) => !prop.label);
   const band = statblock.props.filter((prop) => DH_BAND.test(plainLabel(prop)));
   const others = statblock.props.filter((prop) => prop.label && !DH_BAND.test(plainLabel(prop)));
-  const [motives, ...rest] = others.length && /motiv|impuls|pulsion/i.test(plainLabel(others[0])) ? others : [undefined, ...others];
-  // « Libellé : » en français, « Label: » en anglais.
-  const colon = currentLanguage() === "fr" ? "\u00a0:" : ":";
+  const [motives, ...rest] = others.length && /motiv|impuls|pulsion|动机|冲动/i.test(plainLabel(others[0])) ? others : [undefined, ...others];
+  // « Libellé : » en français, « Label: » en anglais, « 标签： » en chinois.
+  const colon = { fr: "\u00a0:", en: ":", zh: "：" }[currentLanguage()];
   const line = (prop: Statblock["props"][number]) => `<p><b>${prop.label}${colon}</b> ${prop.valueHtml}</p>`;
   return `
     <h1 class="dh-title">${escapeHtml(statblock.name)}</h1>

@@ -1,7 +1,7 @@
 // Saisies guidées de Pathfinder 2e et Daggerheart : conversion en fiche affichable,
 // et l'inverse pour « Adapter » une fiche chargée depuis un lien.
 
-import { t } from "./i18n";
+import { t, currentLanguage } from "./i18n";
 import { escapeHtml } from "./manual";
 import type { ActionCost, DaggerheartFiche, Pf2eFiche, Pf2eRarity, SheetPlace, Statblock } from "./types";
 
@@ -322,7 +322,7 @@ export function daggerheartToStatblock(fiche: DaggerheartFiche): Statblock {
     add(t("sheet.dh.stress"), fiche.stress);
     add(
       t("sheet.dh.atk"),
-      [signed(fiche.atk), fiche.weapon.trim() && `${fiche.weapon.trim()}: ${fiche.range}`, fiche.damage.trim()]
+      [signed(fiche.atk), fiche.weapon.trim() && `${fiche.weapon.trim()}${currentLanguage() === "zh" ? "：" : ": "}${fiche.range}`, fiche.damage.trim()]
         .filter(Boolean)
         .join(" | "),
     );

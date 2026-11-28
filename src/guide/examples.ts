@@ -209,4 +209,80 @@ const fr: Examples = {
   openNote: "trapdoor",
 };
 
-export const EXAMPLES = document.documentElement.lang === "fr" ? fr : en;
+const zh: Examples = {
+  // Open5e ne parle qu'anglais : le gobelin chinois est saisi à la main, comme le français.
+  goblinManual: {
+    name: "地精",
+    type: "小型类人生物（地精类），中立邪恶",
+    ac: "15（皮甲，盾牌）",
+    hp: "7（2d6）",
+    speed: "30 尺",
+    abilities: ["8", "14", "10", "10", "8", "8"],
+    props: "技能：隐匿 +6\n感官：黑暗视觉 60 尺，被动察觉 9\n语言：通用语，地精语\n挑战等级：1/4（50 XP）",
+    body:
+      "灵巧脱逃。地精可以在自己的每个回合中，以附赠动作执行撤离或躲藏动作。\n" +
+      "# 动作\n" +
+      "弯刀。近战武器攻击：命中 +4，触及 5 尺，单一目标。命中：5（1d6 + 2）挥砍伤害。\n" +
+      "短弓。远程武器攻击：命中 +4，射程 80/320 尺，单一目标。命中：5（1d6 + 2）穿刺伤害。",
+  },
+  pf2e: {
+    ...en.pf2e,
+    name: "灯笼鬼火",
+    traits: "灵体",
+    perception: "+9; 黑暗视觉",
+    skills: "欺瞒 +8, 隐匿 +9",
+    immunities: "疾病, 毒素",
+    speed: "飞行 40 尺",
+    strikes: [{ ranged: false, name: "火花", bonus: "10", traits: "灵巧", damage: "1d8+2 火焰" }],
+    abilities: [
+      {
+        name: "引诱",
+        actions: "2",
+        traits: "",
+        text: "鬼火像门口的灯笼一样发光。30 尺内的每个生物进行一次 DC 18 意志豁免。",
+        place: "offense",
+      },
+    ],
+  },
+  daggerheart: {
+    ...en.daggerheart,
+    name: "港口走私者",
+    type: "潜伏者",
+    description: "一个咧嘴笑着、口袋多得过分的水手。",
+    motives: "扒窃、溜走、什么都卖",
+    weapon: "短弯刀",
+    range: "近战",
+    experience: "妙手 +2",
+    features: [
+      { name: "滑不溜手", kind: "Passive", text: "走私者站在阴影中时，对它的攻击具有劣势。" },
+      { name: "烟雾弹", kind: "Action", text: "标记一点压力：走私者消失，并在远距离范围内重新出现。" },
+    ],
+  },
+  generic: {
+    name: "码头食尸鬼",
+    type: "恐怖，3 级",
+    props: "理智损失：1 / 1d6\n护甲：2\n伤口：14",
+    body: "# 能力\n墓穴之饥。咬伤活物时，食尸鬼恢复 1d6 处伤口。\n退潮。它躲在栈桥下，直到有人从上面走过。",
+  },
+  tokenName: "Marta，鱼贩",
+  secret: "Marta 就是走私者。她在货物的事情上撒了谎，一提到船坞她就会紧张。",
+  tokenNote: { text: "**走私者。**在货物的事情上撒谎。\n\n- 一提到**船坞**就紧张\n- 欠港务长 40 金币" },
+  mapNotes: [
+    { id: "planks", note: { type: "piege", title: "松动的木板", text: "**DC 12** 敏捷豁免，失败则掉进水里。", done: true } },
+    { id: "well", note: { type: "objet", title: "井底的钥匙", text: "绑在水桶的绳子上。能打开船坞。" } },
+    {
+      id: "trapdoor",
+      note: {
+        type: "mecanique",
+        title: "通往洞穴的暗门",
+        text: "在板条箱下面。**DC 15** 察觉才能发现拉环。\n\n下面有一架梯子，通往走私者的洞穴。",
+      },
+    },
+    { id: "ambush", note: { type: "libre", title: "入夜的伏击", text: "如果队伍逗留太久，四个走私者会从渔网后面杀出。" } },
+  ],
+  openNote: "trapdoor",
+};
+
+/** La page est en anglais, en français sous /fr/, en chinois simplifié sous /zh/. */
+const pageLang = document.documentElement.lang;
+export const EXAMPLES = pageLang.startsWith("zh") ? zh : pageLang === "fr" ? fr : en;

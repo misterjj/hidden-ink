@@ -259,6 +259,21 @@ describe("saisie à la main", () => {
     expect(JSON.stringify(s.props)).not.toMatch(/<script|<img|<b>/);
   });
 
+  it("comprend la ponctuation chinoise pleine chasse", () => {
+    const s = manualToStatblock({
+      ...base,
+      props: "伤害抗性：寒冷, 火焰\n感官: 黑暗视觉 60 尺",
+      body: "吸收闪电。不受闪电伤害。\n# 动作\n猛击：命中 +7。\n反应\n招架。+2 AC。",
+    });
+    expect(s.props.find((p) => p.label === "伤害抗性")?.valueHtml).toBe("寒冷, 火焰");
+    expect(s.props.find((p) => p.label === "感官")?.valueHtml).toBe("黑暗视觉 60 尺");
+    expect(s.sections.map((x) => x.title)).toEqual(["", "动作", "反应"]);
+    expect(s.sections[0].entries[0]).toBe("<p><strong><em>吸收闪电</em></strong>。不受闪电伤害。</p>");
+    expect(s.sections[1].entries[0]).toBe("<p><strong><em>猛击</em></strong>。命中 +7。</p>");
+    // Une phrase ordinaire sans nom de capacité reste telle quelle.
+    expect(parseManualBody("le gobelin fuit. vite")[0].entries[0]).toBe("<p>le gobelin fuit. vite</p>");
+  });
+
   it("accepte une fiche réduite au nom", () => {
     const s = manualToStatblock({ ...base, ac: "", hp: "", speed: "", abilities: ["","","","","",""], props: "", body: "" });
     expect(s.props).toEqual([]);

@@ -4,7 +4,7 @@ import extensionCss from "../style.css?inline";
 import { setLanguage } from "../i18n";
 
 // Les textes de l'extension suivent la langue de la page, pas le réglage enregistré dans ce navigateur.
-setLanguage(document.documentElement.lang === "fr" ? "fr" : "en");
+setLanguage(document.documentElement.lang.startsWith("zh") ? "zh" : document.documentElement.lang === "fr" ? "fr" : "en");
 
 /**
  * La feuille de l'extension vise :root et body, qui n'existent pas dans un Shadow DOM :

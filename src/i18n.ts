@@ -1,6 +1,9 @@
-// Textes de l'interface, en français et en anglais. Le contenu écrit par le MJ n'est jamais traduit.
+// Textes de l'interface, en français, en anglais et en chinois simplifié (i18n-zh.ts).
+// Le contenu écrit par le MJ n'est jamais traduit.
 
-export type Language = "fr" | "en";
+import { zh } from "./i18n-zh";
+
+export type Language = "fr" | "en" | "zh";
 export type LanguageSetting = Language | "auto";
 
 const fr = {
@@ -358,7 +361,7 @@ const fr = {
   "settings.restartDone": "Clé réinitialisée. Pense à la copier pour la garder en lieu sûr.",
 };
 
-type Key = keyof typeof fr;
+export type Key = keyof typeof fr;
 
 const en: Record<Key, string> = {
   "notes.openSettings": "Open settings",
@@ -705,24 +708,25 @@ const en: Record<Key, string> = {
   "settings.restartDone": "Key reset. Remember to copy it and keep it somewhere safe.",
 };
 
-export const DICTIONARIES: Record<Language, Record<Key, string>> = { fr, en };
+export const DICTIONARIES: Record<Language, Record<Key, string>> = { fr, en, zh };
 
 const SETTING_KEY = "hidden-ink/langue";
 
 export function languageSetting(): LanguageSetting {
   try {
     const saved = localStorage.getItem(SETTING_KEY);
-    if (saved === "fr" || saved === "en") return saved;
+    if (saved === "fr" || saved === "en" || saved === "zh") return saved;
   } catch {
     // Stockage indisponible : on suit le navigateur.
   }
   return "auto";
 }
 
-const browserLanguage = (): Language =>
-  typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("fr")
-    ? "fr"
-    : "en";
+/** Toutes les variantes du chinois prennent le chinois simplifié, la seule traduction. */
+export function browserLanguage(): Language {
+  const tag = typeof navigator === "undefined" ? "" : (navigator.language ?? "").toLowerCase();
+  return tag.startsWith("fr") ? "fr" : tag.startsWith("zh") ? "zh" : "en";
+}
 
 let forced: Language | undefined;
 
@@ -752,6 +756,9 @@ export function t(key: Key, vars: Record<string, string | number> = {}) {
   const text = DICTIONARIES[currentLanguage()][key] ?? fr[key];
   return text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
 }
+
+/** Valeur de l'attribut lang des pages : « zh-CN » choisit les polices du chinois simplifié. */
+export const htmlLang = (language: Language = currentLanguage()) => (language === "zh" ? "zh-CN" : language);
 
 /** Locale pour les comparaisons et la casse. */
 export const locale = () => currentLanguage();

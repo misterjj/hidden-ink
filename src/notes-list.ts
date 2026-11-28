@@ -9,7 +9,7 @@ import {
   type NoteMessage,
   type NoteType,
 } from "./notes";
-import { currentLanguage } from "./i18n";
+import { htmlLang } from "./i18n";
 import { noteRowsHtml, notesListHtml } from "./notes-list-view";
 import { readNote } from "./notes-scene";
 import { wirePanelMove } from "./panel-move";
@@ -116,7 +116,7 @@ OBR.onReady(async () => {
     await OBR.popover.close(LIST_POPOVER_ID);
     return;
   }
-  document.documentElement.lang = currentLanguage();
+  document.documentElement.lang = htmlLang();
   render();
   items = await OBR.scene.items.getItems();
   await readAll();

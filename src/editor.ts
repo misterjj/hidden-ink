@@ -2,7 +2,7 @@ import OBR from "@owlbear-rodeo/sdk";
 import { ficheSite, normalizeFicheUrl } from "../shared/fiche-url";
 import { LockedError, MissingKeyError, byteSize, reveal, seal } from "./crypto";
 import { FicheError, aideddAvailable, loadFromLink } from "./data";
-import { currentLanguage, t } from "./i18n";
+import { t, htmlLang } from "./i18n";
 import { labelWithHelp, wireHelp } from "./help";
 import { watchSteppers } from "./stepper";
 import { icon, type IconName } from "./icons";
@@ -610,7 +610,7 @@ OBR.onReady(async () => {
     await OBR.popover.close(EDITOR_POPOVER_ID);
     return;
   }
-  document.documentElement.lang = currentLanguage();
+  document.documentElement.lang = htmlLang();
   const [item] = await OBR.scene.items.getItems([itemId]);
   let current: TokenFiche | undefined;
   try {

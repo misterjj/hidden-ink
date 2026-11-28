@@ -1,6 +1,6 @@
 import OBR, { buildImage, isImage } from "@owlbear-rodeo/sdk";
 import { LockedError, MissingKeyError, byteSize, isExported, reveal, seal } from "./crypto";
-import { currentLanguage, t } from "./i18n";
+import { t, htmlLang } from "./i18n";
 import { wireHelp } from "./help";
 import { lockedNoteHtml, mapNoteEditHtml, mapNoteReadHtml, tokenNoteEditHtml, tokenNoteReadHtml } from "./note-view";
 import {
@@ -358,7 +358,7 @@ OBR.onReady(async () => {
     await OBR.popover.close(NOTE_POPOVER_ID);
     return;
   }
-  document.documentElement.lang = currentLanguage();
+  document.documentElement.lang = htmlLang();
   if (tokenId) {
     await startToken();
     return;

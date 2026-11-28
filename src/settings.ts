@@ -1,6 +1,6 @@
 import OBR from "@owlbear-rodeo/sdk";
 import { importKey, isExported, localKey, markExported, parseKey, restartRoomKey, roomKid, type Key } from "./crypto";
-import { currentLanguage, languageSetting, saveLanguageSetting, t, type LanguageSetting } from "./i18n";
+import { languageSetting, saveLanguageSetting, t, type LanguageSetting, htmlLang } from "./i18n";
 import { icon } from "./icons";
 import { settingsHtml, type SettingsMessage } from "./settings-view";
 import { unreadableData } from "./key-reset";
@@ -20,7 +20,7 @@ let confirming: "import" | "restart" | undefined;
 let importText = "";
 
 async function render(message?: SettingsMessage) {
-  document.documentElement.lang = currentLanguage();
+  document.documentElement.lang = htmlLang();
   const [key, kid] = await Promise.all([localKey(), roomKid()]);
   const setting = languageSetting();
   const saved = isExported();

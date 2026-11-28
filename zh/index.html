@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hidden Ink · Owlbear Rodeo 的 GM 秘密笔记</title>
+    <meta name="description" content="在 Owlbear Rodeo 的 Token 和地图上放置数据卡与 GM 秘密笔记，在你的浏览器中加密：玩家读不到，即使用开发者工具也不行。" />
+    <link rel="alternate" hreflang="en" href="https://hidden-ink.pages.dev/" />
+    <link rel="alternate" hreflang="fr" href="https://hidden-ink.pages.dev/fr/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://hidden-ink.pages.dev/zh/" />
+    <link rel="icon" href="/badge.svg" />
+    <link rel="stylesheet" href="/src/guide/guide.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#"><img src="/badge.svg" alt="" /> Hidden Ink</a>
+      <nav id="site-menu">
+        <a href="#sealed">加密</a>
+        <a href="#statblocks">数据卡</a>
+        <a href="#notes">笔记</a>
+        <a href="#key">密钥</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <span class="langs">
+        <a class="lang" href="/" hreflang="en" lang="en" title="English version">EN</a>
+        <a class="lang" href="/fr/" hreflang="fr" lang="fr" title="Version française">FR</a>
+      </span>
+      <button class="menu-toggle" type="button" popovertarget="site-menu" aria-controls="site-menu" aria-label="菜单"><span></span></button>
+      <a class="button small primary" href="#install">安装</a>
+    </header>
+
+    <section class="hero">
+      <canvas id="ink" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="kicker">Owlbear Rodeo 扩展</p>
+          <h1>你的秘密，<br /><span class="spark">墨迹隐形。</span></h1>
+          <p class="lead">
+            怪物身上的数据卡，陷阱和 NPC 旁的笔记。全都在地图上，全都经过加密：玩家看得到地图，却永远看不到你的笔记。
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#install">添加到你的房间</a>
+            <a class="button ghost" href="#sealed">看它如何隐藏</a>
+          </div>
+          <p class="hint"><span class="on-mouse">把鼠标移到</span><span class="on-touch">手指划过</span>地图上，看看只有 GM 才能看到的内容。</p>
+        </div>
+        <figure class="lens" aria-label="同一张地图，玩家和 GM 看到的样子">
+          <div class="lens-stage">
+            <img class="map" src="/guide/map.jpg" alt="一座有码头、集市广场和桥的港口村庄" />
+            <div class="tokens" aria-hidden="true">
+              <span class="token pc" style="--x: 36; --y: 51">K</span>
+              <span class="token pc" style="--x: 40.5; --y: 59">R</span>
+              <span class="token pc" style="--x: 33; --y: 61">W</span>
+              <span class="token npc" style="--x: 52; --y: 27">M</span>
+              <span class="token foe" style="--x: 86; --y: 58">G</span>
+            </div>
+            <div class="gm" aria-hidden="true">
+              <span class="badge" style="--x: 52; --y: 27"><img src="/badge.svg" alt="" /></span>
+              <span class="pin" style="--x: 19; --y: 47"><img src="/notes/piege.svg" alt="" /><b>松动的木板</b></span>
+              <span class="pin" style="--x: 35; --y: 84"><img src="/notes/objet.svg" alt="" /><b>井底的钥匙</b></span>
+              <span class="pin" style="--x: 69; --y: 71"><img src="/notes/mecanique.svg" alt="" /><b>通往洞穴的暗门</b></span>
+              <span class="pin" style="--x: 85; --y: 15"><img src="/notes/libre.svg" alt="" /><b>入夜的伏击</b></span>
+              <span class="whisper" style="--x: 52; --y: 27">Marta 就是走私者。</span>
+            </div>
+            <span class="ring" aria-hidden="true"></span>
+            <span class="tag player"><small>视角</small>玩家</span>
+            <span class="tag gm-tag"><small>视角</small>GM</span>
+          </div>
+          <div class="lens-switch" role="group" aria-label="视角">
+            <button type="button" data-view="lens" aria-pressed="true">放大镜</button>
+            <button type="button" data-view="player" aria-pressed="false">玩家</button>
+            <button type="button" data-view="gm" aria-pressed="false">GM</button>
+          </div>
+        </figure>
+      </div>
+      <a class="scroll" href="#sealed" aria-label="向下滚动"></a>
+    </section>
+
+    <section id="sealed" class="band">
+      <div class="wrap">
+        <header class="chapter-head center">
+          <p class="kicker">真正的隐藏</p>
+          <h2>就连开发者工具也只能看到一团墨迹。</h2>
+          <p class="sub">Owlbear Rodeo 会把整个场景发送给每位玩家。Hidden Ink 会先在你的浏览器中用 AES-GCM 256 加密笔记。试试看：这条笔记此刻真的被加密了，密钥只存在于这个页面中。</p>
+        </header>
+        <div class="cipher">
+          <div class="cipher-card plain">
+            <p class="cipher-label"><span>1</span>你写下的</p>
+            <div class="ext ext-note ext-cipher" id="cipher-window"></div>
+          </div>
+          <div class="cipher-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></div>
+          <div class="cipher-card sealed">
+            <p class="cipher-label"><span>2</span>玩家的浏览器收到的</p>
+            <pre class="code" id="cipher-out" aria-live="polite"></pre>
+            <div class="cipher-actions">
+              <button type="button" class="button small primary" id="decrypt">用 GM 的密钥读取</button>
+              <span class="cipher-note" id="cipher-note">没有密钥：什么也读不到。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="statblocks" class="chapter">
+      <div class="wrap split">
+        <div class="text">
+          <p class="numeral">I</p>
+          <h2>Token 上的数据卡</h2>
+          <p class="sub">右键点击一个怪物，选择<em>“添加数据卡”</em>，再选择你的游戏。数据卡会在一个窗口中打开，可以移动、调整大小，或收起成一排图标。</p>
+          <ul class="runes">
+            <li><strong>D&amp;D 5e：</strong>用 Open5e 搜索 SRD，粘贴 AideDD 链接，或手动填写。</li>
+            <li><strong>Pathfinder 2e：</strong>粘贴 Archives of Nethys 的链接。精英和弱化版本也会一并获取。</li>
+            <li><strong>Daggerheart：</strong>粘贴在线 SRD 中的敌人或环境。</li>
+            <li><strong>其他任何游戏：</strong>一张自由格式的数据卡，属性和能力由你定义。</li>
+            <li><em>改编</em>会把任意数据卡复制到表单中，让你改成自己的版本。</li>
+          </ul>
+        </div>
+        <figure class="sheet-demo">
+          <div class="systems" role="tablist" aria-label="游戏">
+            <button type="button" role="tab" aria-selected="true" data-system="dnd">D&amp;D 5e</button>
+            <button type="button" role="tab" aria-selected="false" data-system="pf2e">Pathfinder 2e</button>
+            <button type="button" role="tab" aria-selected="false" data-system="dh">Daggerheart</button>
+            <button type="button" role="tab" aria-selected="false" data-system="generic">任何游戏</button>
+          </div>
+          <div class="ext ext-sheet" id="sheet-window"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="tokens" class="chapter reverse">
+      <div class="wrap split">
+        <div class="text">
+          <p class="numeral">II</p>
+          <h2>每个 Token 都藏着秘密</h2>
+          <p class="sub">旅店老板是邪教徒，圣武士的剑受了诅咒。直接写在 Token 上，即使是玩家自己的 Token：他们永远不会知道。</p>
+          <ul class="runes">
+            <li>右键点击任意 Token，选择<em>“添加秘密笔记”</em>。</li>
+            <li>一个小信封会标记这个 Token，<strong>只在 GM 的屏幕上</strong>显示。</li>
+            <li>支持 Markdown：列表、粗体和链接。</li>
+          </ul>
+        </div>
+        <figure class="token-demo" aria-hidden="true">
+          <div class="crop" style="--fx: 52%; --fy: 27%">
+            <span class="token npc big">M<img class="env" src="/badge.svg" alt="" /></span>
+          </div>
+          <div class="menu">
+            <p class="menu-row"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" /><path d="M15 3v4h4" /><path d="M9 12h7M9 16h7" /></svg><span data-ext-text="menu.addFiche"></span></p>
+            <p class="menu-row on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="M3 7l9 7 9-7" /></svg><span data-ext-text="menu.addTokenNote"></span></p>
+          </div>
+          <div class="ext ext-note" id="token-note-window" inert></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="notes" class="chapter">
+      <div class="wrap split">
+        <div class="text">
+          <p class="numeral">III</p>
+          <h2>钉在地图上的笔记</h2>
+          <p class="sub">陷阱、隐藏物品、机关：放在它们所在的位置。选择<em>“地图笔记”</em>工具，点击地图，开始书写。</p>
+          <ul class="runes">
+            <li>四种类型，各有图标：<strong>陷阱</strong>、<strong>隐藏物品</strong>、<strong>机关</strong>、<strong>自由笔记</strong>。</li>
+            <li>玩家发现后点<em>“标记为已完成”</em>：图标会变淡。</li>
+            <li>地图上的标题只有 GM 能看到，一键即可隐藏。</li>
+            <li>场景笔记列表，支持搜索和筛选。</li>
+          </ul>
+        </div>
+        <figure class="notes-demo">
+          <div class="ext ext-list" id="notes-list-window"></div>
+          <div class="ext ext-note" id="map-note-window"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="key" class="chapter reverse amber">
+      <div class="wrap split">
+        <div class="text">
+          <p class="numeral">IV</p>
+          <h2>一把钥匙，由你保管</h2>
+          <p class="sub">密钥在你写第一条笔记时生成，保存在你的浏览器中。没有账号，没有服务器：谁有密钥，谁就能读取笔记。</p>
+          <ul class="runes">
+            <li>在<em>“地图笔记”</em>工具的设置中<strong>复制密钥</strong>，并妥善保存。</li>
+            <li>在另一台电脑上导入它，或交给<strong>协同 GM</strong>。</li>
+            <li>密钥丢失，笔记也就丢失：谁都打不开，连我也不行。</li>
+          </ul>
+        </div>
+        <figure class="key-demo">
+          <div class="ext ext-settings" id="settings-window"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="install" class="band install">
+      <div class="wrap center">
+        <p class="kicker">一分钟即可就绪</p>
+        <h2>把它带到你的游戏桌上</h2>
+        <ol class="ritual">
+          <li><span>1</span><strong>安装扩展</strong><p>从 Owlbear Rodeo 商店安装，或使用下方的地址。</p></li>
+          <li><span>2</span><strong>在房间中启用</strong><p>GM 只需启用一次。玩家无需安装任何东西。</p></li>
+          <li><span>3</span><strong>写下第一个秘密</strong><p>右键点击一个 Token，然后选择<em>“添加数据卡”</em>或<em>“添加秘密笔记”</em>。</p></li>
+        </ol>
+        <div class="install-bar">
+          <a class="button primary" href="#" data-link="store">Owlbear Rodeo 商店</a>
+          <span class="or">或</span>
+          <span class="copy-wrap">
+            <button class="manifest copy" type="button" data-copy="https://hidden-ink.pages.dev/manifest.json">
+              <small>自定义扩展</small>
+              <code>https://hidden-ink.pages.dev/manifest.json</code>
+              <b>复制</b>
+            </button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="chapter">
+      <div class="wrap">
+        <header class="chapter-head center">
+          <p class="kicker">问题</p>
+          <h2>常见问题</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary>玩家需要安装什么吗？</summary>
+            <p>不需要。GM 在房间中启用扩展后即可使用。玩家完全看不到它。</p>
+          </details>
+          <details>
+            <summary>聪明的玩家能读到我的笔记吗？</summary>
+            <p>不能。他们的浏览器只会收到加密后的数据。没有你的密钥，即使用开发者工具也看不到任何可读内容。他们能看出地图上某处有一条笔记，但读不到写了什么。</p>
+          </details>
+          <details>
+            <summary>如果我弄丢了密钥怎么办？</summary>
+            <p>用它加密的笔记将无法再读取。所以设置中会提醒你复制密钥。如果密钥已经丢失，<em>“重置密钥”</em>可以让你在这个房间重新开始。</p>
+          </details>
+          <details>
+            <summary>如何与协同 GM 共享笔记？</summary>
+            <p>在设置中复制你的密钥，私下发给对方。对方导入后，你们就能读写同样的笔记。</p>
+          </details>
+          <details>
+            <summary>链接的数据卡会被保存吗？</summary>
+            <p>不会。来自 Open5e 或链接的数据卡会在打开时从原网站读取。只有引用会被加密，所以玩家无法知道 Token 背后藏着哪个怪物。</p>
+          </details>
+          <details>
+            <summary>支持哪些语言？</summary>
+            <p>英语、法语和简体中文。界面会跟随浏览器的语言，也可以在设置中更改。Open5e 的搜索和链接的数据卡保持原网站的语言。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="band">
+      <div class="wrap">
+        <div class="support-card">
+          <div>
+            <p class="kicker">让墨水继续流淌</p>
+            <h2>Hidden Ink 是免费的</h2>
+            <p class="sub">如果它帮你守住了秘密，可以帮助它成长：支持更多游戏、更多笔记类型，以及修复你报告问题的时间。</p>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="#" data-link="patreon">在 Patreon 上支持</a>
+            <a class="button ghost" href="https://github.com/misterjj/hidden-ink/issues" target="_blank" rel="noopener">报告问题</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="more" class="chapter more">
+      <div class="wrap">
+        <header class="chapter-head center">
+          <p class="kicker">同一工作室出品</p>
+          <h2>我的其他扩展</h2>
+          <p class="sub">同样免费，并且可以在同一张游戏桌上协同使用。</p>
+        </header>
+        <div class="ext-cards">
+          <a class="ext-card storm" href="https://tempest-owlbear.pages.dev/zh/" target="_blank" rel="noopener">
+            <span class="ext-icon"><img src="/guide/ext/tempest.svg" alt="" /></span>
+            <strong>Tempest!</strong>
+            <p>天气、光照和氛围：雨、雾、昼夜时间、流动的河流和熔岩，直接绘制在你的场景上。</p>
+            <span class="go">了解更多<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+          </a>
+          <a class="ext-card spell" href="https://vfx-owlbear.pages.dev/zh/" target="_blank" rel="noopener">
+            <span class="ext-icon"><img src="/guide/ext/spellcast-fx.svg" alt="" /></span>
+            <strong>Spellcast FX</strong>
+            <p>攻击、法术、爆炸和状态：32 种风格、16 种元素，GM 和玩家都能施放，所有人都能看到。</p>
+            <span class="go">了解更多<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+          </a>
+          <a class="ext-card soul" href="https://soulbound-owlbear.pages.dev/zh/" target="_blank" rel="noopener">
+            <span class="ext-icon"><img src="/guide/ext/soulbound.svg" alt="" /></span>
+            <strong>Soulbound</strong>
+            <p>会记住一切的 Token：HP、状态和笔记在删除和切换场景后依然存在。</p>
+            <span class="go">了解更多<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Hidden Ink 由 Jonathan Jorand 制作 · 免费开源（MIT） · 与 Owlbear Rodeo 官方无关 ·
+      <a href="https://github.com/misterjj/hidden-ink" target="_blank" rel="noopener">GitHub</a>
+      <p class="privacy">本网站使用 Cloudflare Web Analytics 匿名统计访问量，不使用 Cookie，不收集任何个人数据。</p>
+      <p class="privacy">D&amp;D 5e 地精改编自 Wizards of the Coast LLC 的 System Reference Document 5.1，采用 CC-BY-4.0 许可。</p>
+    </footer>
+
+    <script type="module" src="/src/guide/guide.ts"></script>
+  </body>
+</html>

@@ -2,7 +2,7 @@ import OBR from "@owlbear-rodeo/sdk";
 import { ficheSite, normalizeFicheUrl } from "../shared/fiche-url";
 import { reveal } from "./crypto";
 import { FicheError, loadFromLink, resolveFiche } from "./data";
-import { currentLanguage, t } from "./i18n";
+import { t, htmlLang } from "./i18n";
 import { icon } from "./icons";
 import { escapeHtml } from "./manual";
 import { miniPanelHtml, miniToolsHtml, statblockHtml, statblockParts, windowHtml, type Part } from "./sheet";
@@ -256,7 +256,7 @@ OBR.onReady(async () => {
     await OBR.popover.close(popoverId);
     return;
   }
-  document.documentElement.lang = currentLanguage();
+  document.documentElement.lang = htmlLang();
   const [item] = await OBR.scene.items.getItems([itemId]);
   if (!item?.metadata[METADATA_KEY]) {
     await send({ type: "close", itemId });

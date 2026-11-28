@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { byteSize, generateKey, isSealed, openWith, parseKey, sealWith, LockedError } from "../src/crypto";
-import { DICTIONARIES, setLanguage, t } from "../src/i18n";
+import { DICTIONARIES, browserLanguage, htmlLang, setLanguage, t } from "../src/i18n";
 import { statblockToManual } from "../src/manual";
 import { buildNote, noteTypeLabel } from "../src/notes";
 import { attribution, creatureToStatblock, formatChallenge, type Open5eCreature } from "../src/open5e";
@@ -56,8 +56,16 @@ describe("chiffrement", () => {
 });
 
 describe("traduction", () => {
-  it("a les mêmes clés en français et en anglais, sans texte vide", () => {
+  it("a les mêmes clés dans chaque langue, sans texte vide, avec les mêmes variables", () => {
     expect(Object.keys(DICTIONARIES.en).sort()).toEqual(Object.keys(DICTIONARIES.fr).sort());
+    expect(Object.keys(DICTIONARIES.zh).sort()).toEqual(Object.keys(DICTIONARIES.fr).sort());
+    const vars = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join();
+    const fr = DICTIONARIES.fr as Record<string, string>;
+    for (const [key, text] of Object.entries(DICTIONARIES.zh)) expect(vars(text), key).toBe(vars(fr[key]));
+    // Listes découpées par le code : autant d'éléments dans chaque langue.
+    for (const key of ["sheet.abilities", "sheet.pf2e.attributes", "sheet.pf2e.saveLabels"] as const) {
+      expect(DICTIONARIES.zh[key].split(",").length, key).toBe(DICTIONARIES.fr[key].split(",").length);
+    }
     for (const dictionary of Object.values(DICTIONARIES)) {
       for (const text of Object.values(dictionary)) expect(text.trim()).not.toBe("");
     }
@@ -72,6 +80,17 @@ describe("traduction", () => {
     });
     setLanguage("fr");
     expect(noteTypeLabel("piege")).toBe("Piège");
+  });
+
+  it("donne le chinois simplifié à toutes les variantes du chinois", () => {
+    for (const language of ["zh-CN", "zh-TW", "zh"]) {
+      vi.stubGlobal("navigator", { language });
+      expect(browserLanguage()).toBe("zh");
+    }
+    vi.stubGlobal("navigator", { language: "de-DE" });
+    expect(browserLanguage()).toBe("en");
+    vi.unstubAllGlobals();
+    expect(htmlLang("zh")).toBe("zh-CN");
   });
 });
 
