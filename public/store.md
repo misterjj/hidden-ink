@@ -23,7 +23,7 @@ learn-more: https://github.com/misterjj/hidden-ink
 - **Secret notes on any token**, including a player's own token: they never see it.
 - **Map notes** for traps, hidden items and mechanisms, with Markdown, a "done" state, titles only the GM sees, and a searchable list.
 - **Real secrecy:** stat blocks and notes are encrypted with AES-GCM 256. The key stays in the GM's browser.
-- **English and French.**
+- **English, French and Simplified Chinese.**
 
 ## How to use
 

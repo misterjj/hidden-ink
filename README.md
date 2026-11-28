@@ -19,7 +19,7 @@ browser before it reaches the scene: players cannot read it, not even with their
 - **Map notes** for traps, hidden items and mechanisms: Markdown, a "done" state, titles shown only to the GM,
   and a list with search and filters.
 - **Real secrecy:** stat blocks and notes are encrypted with AES-GCM 256. The key stays in the GM's browser.
-- **English and French**, following the browser's language.
+- **English, French and Simplified Chinese**, following the browser's language.
 
 ## Usage
 
