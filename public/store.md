@@ -8,33 +8,47 @@ tags:
   - tool
   - combat
 manifest: https://hidden-ink.pages.dev/manifest.json
-learn-more: https://github.com/misterjj/hidden-ink
+learn-more: https://hidden-ink.pages.dev/
 ---
 
 # Hidden Ink
 
-**Secret GM notes and stat blocks on your tokens and maps.** Everything the GM writes is encrypted in their browser before it reaches the scene: players cannot read it, not even with their browser's developer tools.
+**Your secrets, in invisible ink.** Stat blocks on your monsters, notes on your traps and your NPCs. All on the map, all encrypted: your players see the map, never your notes.
 
-![Hidden Ink](https://hidden-ink.pages.dev/store/hero.jpg)
+👉 **[See every feature on the guide](https://hidden-ink.pages.dev/)**, and try the real encryption right in your browser.
+
+![The same map seen by the GM, with secret notes on the tokens and traps](https://hidden-ink.pages.dev/store/hero.jpg)
+
+## Truly hidden
+
+Owlbear Rodeo sends the whole scene to every player. Hidden Ink encrypts everything the GM writes **in the GM's browser** first, with AES-GCM 256. Players' browsers only receive ink blots: not even developer tools can read them.
+
+![A secret note, and what a player's browser receives](https://hidden-ink.pages.dev/store/cipher.jpg)
 
 ## Features
 
-- **Stat blocks on tokens** for D&D 5e (Open5e SRD), Pathfinder 2e (paste an Archives of Nethys link), Daggerheart (paste a link from the online SRD), or any other game with a generic stat block. Move, resize, or minimize the window to a row of icons.
-- **Secret notes on any token**, including a player's own token: they never see it.
+- **Stat blocks on tokens:** D&D 5e (search Open5e, paste an AideDD link, or write it by hand), Pathfinder 2e (Archives of Nethys links, with elite and weak versions), Daggerheart (online SRD), or a free-form stat block for any other game. Move, resize, or fold the window into a row of icons. **Adapt** copies any stat block into a form you can edit.
+- **Secret notes on any token**, even a player's own: a small envelope marks it, on the GM's screen only.
 - **Map notes** for traps, hidden items and mechanisms, with Markdown, a "done" state, titles only the GM sees, and a searchable list.
-- **Real secrecy:** stat blocks and notes are encrypted with AES-GCM 256. The key stays in the GM's browser.
+- **One key, kept by you:** no account, no server. Copy it to keep it safe, import it on another computer, or share it with a co-GM.
 - **English, French and Simplified Chinese.**
+
+![A goblin stat block in its window](https://hidden-ink.pages.dev/store/statblock.jpg)
+
+![A secret note on a token](https://hidden-ink.pages.dev/store/token-note.jpg)
 
 ## How to use
 
 1. Right-click a token: **Add a stat block** or **Add a secret note**.
 2. For map notes, pick the **Map notes** tool, click the map, and choose a type.
-3. Open the settings (gear icon in the Map notes tool) and **export your encryption key**. Keep it safe: you need it on another computer or to share with a co-GM.
+3. Open the settings (gear icon in the Map notes tool) and **copy your encryption key**. Keep it safe: without it, nobody can read the notes, not even you.
+
+![The scene's notes list and an open map note](https://hidden-ink.pages.dev/store/map-notes.jpg)
 
 ## Support
 
-Free and open source. Bugs and ideas: [GitHub issues](https://github.com/misterjj/hidden-ink/issues).
+Hidden Ink is free and open source. Found a bug or have an idea? [Open an issue on GitHub](https://github.com/misterjj/hidden-ink/issues).
 
-If it helps your table, you can support it on [Patreon](https://www.patreon.com/misterjj_obr).
+If it keeps your secrets safe, you can help it grow on [Patreon](https://www.patreon.com/misterjj_obr).
 
 Open5e stat blocks come from the System Reference Documents 5.1 and 5.2 by Wizards of the Coast LLC, under CC-BY-4.0.
